@@ -1,272 +1,1807 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>DevOps Portfolio | Anisha</title>
+  <title>Anisha | Aspiring DevOps Engineer</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
+  <meta
+    name="description"
+    content="Anisha - Aspiring DevOps Engineer specializing in AWS, Cloud Computing, Linux, Git and modern DevOps practices."
+  />
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #0f172a;
-            color: white;
-            line-height: 1.6;
-        }
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-        header {
-            background: #020617;
-            padding: 20px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-        }
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
 
-        header h2 {
-            color: #38bdf8;
-        }
+  <style>
+    /* =========================================================
+       GLOBAL
+    ========================================================= */
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 25px;
-        }
+    :root {
+      --black: #030207;
+      --black-2: #07050d;
+      --card: rgba(12, 8, 22, 0.82);
+      --violet: #8b3dff;
+      --violet-light: #b56cff;
+      --violet-bright: #c77dff;
+      --purple: #6f20ff;
+      --text: #f5f1ff;
+      --muted: #aaa3b9;
+      --border: rgba(142, 54, 255, 0.28);
+      --glow: rgba(132, 45, 255, 0.45);
+    }
 
-        nav a:hover {
-            color: #38bdf8;
-        }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
 
-        section {
-            padding: 80px 10%;
-        }
+    body {
+      font-family: "Inter", sans-serif;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(111, 32, 255, 0.13), transparent 28%),
+        radial-gradient(circle at 15% 60%, rgba(111, 32, 255, 0.08), transparent 25%),
+        var(--black);
+      color: var(--text);
+      overflow-x: hidden;
+    }
 
-        .hero {
-            min-height: 90vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-        .hero h1 {
-            font-size: 50px;
-            margin-bottom: 15px;
-        }
+    button {
+      font-family: inherit;
+    }
 
-        .hero h1 span {
-            color: #38bdf8;
-        }
+    .container {
+      width: min(1400px, 92%);
+      margin: auto;
+    }
 
-        .hero p {
-            font-size: 20px;
-            color: #cbd5e1;
-            max-width: 700px;
-        }
+    /* =========================================================
+       BACKGROUND EFFECT
+    ========================================================= */
 
-        .btn {
-            display: inline-block;
-            margin-top: 25px;
-            padding: 12px 25px;
-            background: #38bdf8;
-            color: #020617;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-        }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
+      z-index: -2;
+    }
 
-        h2 {
-            font-size: 32px;
-            margin-bottom: 25px;
-            color: #38bdf8;
-        }
+    .background-glow {
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: rgba(111, 32, 255, 0.08);
+      filter: blur(120px);
+      top: 10%;
+      right: -200px;
+      z-index: -1;
+      pointer-events: none;
+    }
 
-        .skills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
+    /* =========================================================
+       NAVBAR
+    ========================================================= */
 
-        .skill {
-            background: #1e293b;
-            padding: 15px 25px;
-            border-radius: 8px;
-            border: 1px solid #334155;
-        }
+    nav {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1360px, 92%);
+      z-index: 1000;
 
-        .project {
-            background: #1e293b;
-            padding: 25px;
-            margin-bottom: 20px;
-            border-radius: 10px;
-        }
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
 
-        .project h3 {
-            color: #38bdf8;
-            margin-bottom: 10px;
-        }
+      padding: 14px 24px;
 
-        .contact p {
-            margin: 10px 0;
-        }
+      background: rgba(5, 3, 10, 0.78);
+      backdrop-filter: blur(20px);
 
-        footer {
-            text-align: center;
-            padding: 25px;
-            background: #020617;
-            color: #94a3b8;
-        }
+      border: 1px solid var(--border);
+      border-radius: 18px;
 
-        @media (max-width: 700px) {
-            nav {
-                display: none;
-            }
+      box-shadow:
+        0 0 25px rgba(103, 30, 255, 0.08),
+        inset 0 0 25px rgba(103, 30, 255, 0.025);
+    }
 
-            .hero h1 {
-                font-size: 38px;
-            }
-        }
-    </style>
+    .logo {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 27px;
+      font-weight: 800;
+      color: #fff;
+
+      text-shadow:
+        0 0 10px var(--violet),
+        0 0 25px var(--violet);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      color: #ddd7e9;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--violet-light);
+      text-shadow: 0 0 12px var(--violet);
+    }
+
+    .resume-btn {
+      padding: 11px 20px;
+      border: 1px solid rgba(151, 61, 255, 0.65);
+      border-radius: 30px;
+
+      background: rgba(91, 22, 181, 0.15);
+      box-shadow: 0 0 18px rgba(128, 35, 255, 0.25);
+
+      font-size: 13px;
+      transition: 0.3s;
+    }
+
+    .resume-btn:hover {
+      background: rgba(120, 37, 255, 0.35);
+      box-shadow: 0 0 30px rgba(135, 50, 255, 0.55);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 100px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .hero-small {
+      color: var(--violet-light);
+      letter-spacing: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+      text-shadow: 0 0 15px var(--violet);
+    }
+
+    .hero h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(60px, 8vw, 110px);
+      line-height: 0.95;
+      font-weight: 800;
+      letter-spacing: 4px;
+
+      background: linear-gradient(
+        120deg,
+        #ffffff 10%,
+        #d9b8ff 45%,
+        #8c38ff 80%
+      );
+
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+
+      filter: drop-shadow(0 0 25px rgba(148, 58, 255, 0.38));
+    }
+
+    .hero-role {
+      margin-top: 20px;
+      color: var(--violet-light);
+      font-size: clamp(18px, 2vw, 26px);
+      font-weight: 700;
+      letter-spacing: 7px;
+      text-shadow: 0 0 15px rgba(153, 64, 255, 0.65);
+    }
+
+    .hero-description {
+      max-width: 600px;
+      margin-top: 25px;
+      line-height: 1.9;
+      color: #c1bbc9;
+      font-size: 15px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 25px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.35s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6e1eff, #a04dff);
+      box-shadow:
+        0 0 20px rgba(129, 36, 255, 0.5),
+        inset 0 0 10px rgba(255,255,255,0.08);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 0 30px rgba(148, 47, 255, 0.8),
+        0 0 70px rgba(111, 32, 255, 0.25);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(148, 61, 255, 0.55);
+      background: rgba(10, 6, 20, 0.5);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--violet-light);
+      box-shadow: 0 0 25px rgba(135, 43, 255, 0.4);
+      transform: translateY(-4px);
+    }
+
+    .socials {
+      display: flex;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .social {
+      width: 44px;
+      height: 44px;
+
+      display: grid;
+      place-items: center;
+
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(8, 5, 15, 0.75);
+
+      font-size: 12px;
+      font-weight: 700;
+
+      transition: 0.3s;
+    }
+
+    .social:hover {
+      color: white;
+      border-color: var(--violet-light);
+      box-shadow: 0 0 25px rgba(133, 42, 255, 0.5);
+      transform: translateY(-4px);
+    }
+
+    /* =========================================================
+       HERO VISUAL
+    ========================================================= */
+
+    .hero-visual {
+      position: relative;
+      height: 500px;
+      display: grid;
+      place-items: center;
+    }
+
+    .cloud {
+      width: 360px;
+      height: 230px;
+      border: 3px solid #9d4dff;
+      border-radius: 50% 50% 48% 48%;
+      position: relative;
+
+      box-shadow:
+        0 0 20px #7d2dff,
+        0 0 60px rgba(124, 39, 255, 0.55),
+        inset 0 0 35px rgba(133, 43, 255, 0.35);
+
+      animation: cloudGlow 3s ease-in-out infinite;
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: "";
+      position: absolute;
+      border: 3px solid #9d4dff;
+      border-bottom: 0;
+      border-radius: 50% 50% 0 0;
+      box-shadow: 0 -8px 20px rgba(132, 42, 255, 0.45);
+    }
+
+    .cloud::before {
+      width: 130px;
+      height: 120px;
+      left: 55px;
+      top: -85px;
+    }
+
+    .cloud::after {
+      width: 145px;
+      height: 130px;
+      right: 45px;
+      top: -100px;
+    }
+
+    .cloud-symbol {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 90px;
+      color: #a95dff;
+      text-shadow:
+        0 0 15px #8b32ff,
+        0 0 45px #8b32ff;
+    }
+
+    .platform {
+      position: absolute;
+      bottom: 40px;
+      width: 470px;
+      height: 45px;
+
+      border: 2px solid #7d2eff;
+      border-radius: 50%;
+
+      box-shadow:
+        0 0 15px #7d2eff,
+        0 0 50px rgba(126, 38, 255, 0.5);
+    }
+
+    .orbit {
+      position: absolute;
+      width: 500px;
+      height: 250px;
+      border: 1px solid rgba(130, 44, 255, 0.3);
+      border-radius: 50%;
+      transform: rotate(-15deg);
+    }
+
+    .tech-bubble {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+
+      display: grid;
+      place-items: center;
+
+      border: 1px solid rgba(140, 54, 255, 0.55);
+      border-radius: 16px;
+
+      background: rgba(12, 7, 23, 0.8);
+      backdrop-filter: blur(10px);
+
+      font-size: 13px;
+      font-weight: 800;
+
+      color: #e6d3ff;
+
+      box-shadow: 0 0 25px rgba(120, 36, 255, 0.25);
+    }
+
+    .bubble-1 {
+      top: 10px;
+      left: 22%;
+    }
+
+    .bubble-2 {
+      top: 40px;
+      right: 12%;
+    }
+
+    .bubble-3 {
+      bottom: 120px;
+      left: 10%;
+    }
+
+    .bubble-4 {
+      bottom: 110px;
+      right: 8%;
+    }
+
+    @keyframes cloudGlow {
+      0%, 100% {
+        filter: brightness(1);
+      }
+
+      50% {
+        filter: brightness(1.25);
+      }
+    }
+
+    /* =========================================================
+       SECTION
+    ========================================================= */
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 32px;
+      margin-bottom: 35px;
+      color: #f4eaff;
+    }
+
+    .section-title span {
+      color: var(--violet-light);
+      text-shadow: 0 0 18px var(--violet);
+    }
+
+    /* =========================================================
+       CARDS
+    ========================================================= */
+
+    .glass-card {
+      background:
+        linear-gradient(
+          145deg,
+          rgba(20, 11, 35, 0.9),
+          rgba(5, 3, 10, 0.9)
+        );
+
+      border: 1px solid var(--border);
+      border-radius: 16px;
+
+      box-shadow:
+        inset 0 0 25px rgba(116, 36, 255, 0.035),
+        0 0 30px rgba(80, 20, 170, 0.06);
+
+      transition: 0.35s;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(169, 89, 255, 0.6);
+
+      box-shadow:
+        0 0 30px rgba(126, 39, 255, 0.18),
+        inset 0 0 30px rgba(126, 39, 255, 0.05);
+    }
+
+    /* =========================================================
+       ABOUT
+    ========================================================= */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 22px;
+    }
+
+    .about-card {
+      padding: 30px;
+    }
+
+    .about-card h3 {
+      color: var(--violet-light);
+      margin-bottom: 18px;
+      font-size: 18px;
+    }
+
+    .about-card p {
+      color: #aaa2b5;
+      line-height: 1.9;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .about-highlight {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .mini-stat {
+      padding: 20px;
+      border: 1px solid rgba(130, 40, 255, 0.2);
+      border-radius: 12px;
+      background: rgba(75, 20, 130, 0.08);
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 25px;
+      color: var(--violet-light);
+      text-shadow: 0 0 12px var(--violet);
+    }
+
+    .mini-stat span {
+      color: #8f8798;
+      font-size: 12px;
+    }
+
+    /* =========================================================
+       SKILLS
+    ========================================================= */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 15px;
+    }
+
+    .skill {
+      padding: 22px 12px;
+      text-align: center;
+    }
+
+    .skill-icon {
+      width: 52px;
+      height: 52px;
+      margin: auto auto 12px;
+
+      display: grid;
+      place-items: center;
+
+      border: 1px solid rgba(137, 45, 255, 0.4);
+      border-radius: 12px;
+
+      color: var(--violet-light);
+      font-size: 17px;
+      font-weight: 800;
+
+      background: rgba(105, 27, 200, 0.08);
+      box-shadow: 0 0 15px rgba(127, 37, 255, 0.1);
+    }
+
+    .skill h4 {
+      font-size: 12px;
+      color: #ded7e7;
+      font-weight: 500;
+    }
+
+    /* =========================================================
+       PROJECTS
+    ========================================================= */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .project {
+      padding: 25px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-number {
+      color: #9850ff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .project-icon {
+      width: 58px;
+      height: 58px;
+      margin: 18px 0;
+
+      display: grid;
+      place-items: center;
+
+      border: 1px solid rgba(145, 53, 255, 0.5);
+      border-radius: 15px;
+
+      color: var(--violet-light);
+      font-size: 22px;
+
+      box-shadow: 0 0 18px rgba(125, 38, 255, 0.16);
+    }
+
+    .project h3 {
+      font-size: 17px;
+      line-height: 1.35;
+      margin-bottom: 12px;
+      color: #e9d9ff;
+    }
+
+    .project p {
+      color: #9991a5;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      font-size: 10px;
+      padding: 6px 9px;
+      border-radius: 20px;
+
+      border: 1px solid rgba(142, 51, 255, 0.35);
+      background: rgba(107, 28, 194, 0.1);
+      color: #c18cff;
+    }
+
+    /* =========================================================
+       CURRENTLY LEARNING
+    ========================================================= */
+
+    .learning-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .learning {
+      padding: 35px;
+      text-align: center;
+    }
+
+    .learning-icon {
+      width: 75px;
+      height: 75px;
+      margin: auto auto 20px;
+
+      display: grid;
+      place-items: center;
+
+      border: 1px solid rgba(150, 63, 255, 0.5);
+      border-radius: 18px;
+
+      color: var(--violet-light);
+      font-size: 18px;
+      font-weight: 800;
+
+      box-shadow: 0 0 25px rgba(130, 41, 255, 0.18);
+    }
+
+    .learning h3 {
+      color: #eee3ff;
+      margin-bottom: 10px;
+    }
+
+    .learning p {
+      color: #928a9c;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .learning-line {
+      margin-top: 35px;
+      height: 3px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--violet),
+        transparent
+      );
+      box-shadow: 0 0 15px var(--violet);
+    }
+
+    /* =========================================================
+       JOURNEY
+    ========================================================= */
+
+    .journey {
+      padding: 35px;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      position: relative;
+      margin-top: 35px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      top: 27px;
+      height: 2px;
+
+      background: linear-gradient(
+        90deg,
+        #5520aa,
+        #a650ff,
+        #5520aa
+      );
+
+      box-shadow: 0 0 15px rgba(143, 48, 255, 0.5);
+    }
+
+    .timeline-item {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .timeline-dot {
+      width: 54px;
+      height: 54px;
+      margin: auto;
+
+      display: grid;
+      place-items: center;
+
+      border-radius: 50%;
+
+      border: 1px solid rgba(156, 65, 255, 0.65);
+      background: #08040f;
+
+      color: var(--violet-light);
+      font-size: 12px;
+      font-weight: 800;
+
+      box-shadow:
+        0 0 18px rgba(133, 41, 255, 0.45),
+        inset 0 0 15px rgba(128, 35, 255, 0.15);
+    }
+
+    .timeline-item h4 {
+      margin-top: 15px;
+      font-size: 12px;
+      color: #ddd4e7;
+    }
+
+    .timeline-item p {
+      margin-top: 6px;
+      color: #807889;
+      font-size: 10px;
+    }
+
+    /* =========================================================
+       CONTACT
+    ========================================================= */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+    }
+
+    .contact-card {
+      padding: 35px;
+    }
+
+    .contact-card h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 34px;
+      margin-bottom: 15px;
+    }
+
+    .contact-card > p {
+      color: #9991a5;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .contact-info {
+      display: grid;
+      gap: 14px;
+      margin-top: 25px;
+    }
+
+    .contact-item {
+      padding: 15px;
+
+      border: 1px solid rgba(132, 40, 255, 0.2);
+      border-radius: 10px;
+
+      background: rgba(93, 25, 168, 0.06);
+    }
+
+    .contact-item span {
+      display: block;
+      color: #81788e;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .contact-item strong {
+      font-size: 13px;
+      color: #ded4e8;
+      word-break: break-word;
+    }
+
+    .connect-btn {
+      margin-top: 25px;
+    }
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+
+    footer {
+      padding: 35px 0;
+      text-align: center;
+
+      border-top: 1px solid rgba(127, 41, 255, 0.15);
+
+      color: #706979;
+      font-size: 12px;
+    }
+
+    footer strong {
+      color: #a967ff;
+    }
+
+    /* =========================================================
+       ANIMATION
+    ========================================================= */
+
+    .fade-up {
+      animation: fadeUp 1s ease both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =========================================================
+       RESPONSIVE
+    ========================================================= */
+
+    @media (max-width: 1100px) {
+
+      .nav-links {
+        gap: 16px;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        margin-top: 20px;
+      }
+    }
+
+    @media (max-width: 800px) {
+
+      nav {
+        padding: 13px 16px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .resume-btn {
+        padding: 9px 14px;
+      }
+
+      .hero {
+        padding-top: 130px;
+      }
+
+      .hero h1 {
+        font-size: 62px;
+      }
+
+      .hero-role {
+        font-size: 15px;
+        letter-spacing: 4px;
+      }
+
+      .hero-visual {
+        height: 380px;
+      }
+
+      .cloud {
+        width: 260px;
+        height: 170px;
+      }
+
+      .platform {
+        width: 330px;
+      }
+
+      .orbit {
+        width: 350px;
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .timeline {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .timeline::before {
+        left: 50%;
+        top: 27px;
+        bottom: 27px;
+        width: 2px;
+        height: auto;
+      }
+
+      .timeline-item {
+        background: rgba(4, 2, 8, 0.85);
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 550px) {
+
+      section {
+        padding: 60px 0;
+      }
+
+      .hero h1 {
+        font-size: 52px;
+      }
+
+      .hero-role {
+        font-size: 13px;
+        letter-spacing: 3px;
+      }
+
+      .hero-description {
+        font-size: 13px;
+      }
+
+      .hero-visual {
+        transform: scale(0.8);
+        margin-top: -30px;
+        margin-bottom: -40px;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .projects-grid,
+      .learning-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-highlight {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        font-size: 27px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-    <!-- Navigation -->
-    <header>
-        <h2>DevOps Portfolio</h2>
+  <div class="background-glow"></div>
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-        </nav>
-    </header>
+  <!-- =======================================================
+       NAVIGATION
+  ======================================================== -->
 
+  <nav>
 
-    <!-- Home -->
-    <section class="hero" id="home">
+    <a href="#home" class="logo">A.</a>
 
-        <h1>Hello, I'm <span>Your Name</span></h1>
+    <ul class="nav-links">
+      <li><a href="#home">HOME</a></li>
+      <li><a href="#about">ABOUT</a></li>
+      <li><a href="#skills">SKILLS</a></li>
+      <li><a href="#projects">PROJECTS</a></li>
+      <li><a href="#journey">JOURNEY</a></li>
+      <li><a href="#learning">LEARNING</a></li>
+      <li><a href="#contact">CONTACT</a></li>
+    </ul>
 
-        <p>
-            Aspiring DevOps Engineer passionate about Cloud Computing,
-            Automation, Linux, AWS and modern software deployment.
-        </p>
+    <!-- Upload your resume as resume.pdf later -->
+    <a href="resume.pdf" class="resume-btn" target="_blank">
+      Download Resume ↓
+    </a>
 
-        <a href="#projects" class="btn">View My Projects</a>
-
-    </section>
-
-
-    <!-- About -->
-    <section id="about">
-
-        <h2>About Me</h2>
-
-        <p>
-            I am an aspiring DevOps Engineer with an interest in cloud
-            technologies, automation and continuous integration and
-            continuous deployment. I am currently developing my skills
-            in AWS, Linux, Git, Docker and DevOps practices.
-        </p>
-
-    </section>
+  </nav>
 
 
-    <!-- Skills -->
-    <section id="skills">
+  <!-- =======================================================
+       HERO
+  ======================================================== -->
 
-        <h2>My Skills</h2>
+  <section class="hero" id="home">
 
-        <div class="skills">
+    <div class="container">
 
-            <div class="skill">AWS</div>
-            <div class="skill">Linux</div>
-            <div class="skill">Git & GitHub</div>
-            <div class="skill">Docker</div>
-            <div class="skill">Jenkins</div>
-            <div class="skill">GitHub Actions</div>
-            <div class="skill">HTML</div>
-            <div class="skill">CI/CD</div>
-            <div class="skill">Cloud Computing</div>
+      <div class="hero-grid">
+
+        <div class="fade-up">
+
+          <div class="hero-small">
+            Hello, I'm
+          </div>
+
+          <h1>ANISHA</h1>
+
+          <div class="hero-role">
+            ASPIRING DEVOPS ENGINEER
+          </div>
+
+          <p class="hero-description">
+            Passionate about Cloud Technologies, AWS and Automation.
+            I am building my foundation in modern DevOps practices,
+            cloud infrastructure and efficient software delivery.
+            I enjoy learning new technologies and turning technical
+            concepts into practical projects.
+          </p>
+
+          <div class="hero-buttons">
+
+            <a href="#contact" class="btn btn-primary">
+              Hire Me →
+            </a>
+
+            <a href="#projects" class="btn btn-outline">
+              &lt;/&gt; View Projects
+            </a>
+
+          </div>
+
+          <div class="socials">
+
+            <a
+              href="https://github.com/Anisha-ani"
+              target="_blank"
+              class="social"
+            >
+              GH
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/anisha-328w"
+              target="_blank"
+              class="social"
+            >
+              IN
+            </a>
+
+            <a href="#contact" class="social">
+              @
+            </a>
+
+          </div>
 
         </div>
 
-    </section>
+
+        <!-- Futuristic Cloud -->
+        <div class="hero-visual">
+
+          <div class="orbit"></div>
+
+          <div class="tech-bubble bubble-1">
+            AWS
+          </div>
+
+          <div class="tech-bubble bubble-2">
+            DEV
+          </div>
+
+          <div class="tech-bubble bubble-3">
+            GIT
+          </div>
+
+          <div class="tech-bubble bubble-4">
+            TF
+          </div>
+
+          <div class="cloud">
+            <div class="cloud-symbol">
+              ∞
+            </div>
+          </div>
+
+          <div class="platform"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
 
 
-    <!-- Projects -->
-    <section id="projects">
+  <!-- =======================================================
+       ABOUT
+  ======================================================== -->
 
-        <h2>Projects</h2>
+  <section id="about">
 
-        <div class="project">
+    <div class="container">
 
-            <h3>AWS Web Application Deployment</h3>
+      <h2 class="section-title">
+        <span>01.</span> ABOUT ME
+      </h2>
+
+      <div class="about-grid">
+
+        <div class="glass-card about-card">
+
+          <h3>WHO I AM</h3>
+
+          <p>
+            I’m Anisha, an aspiring DevOps Engineer with a strong
+            interest in AWS, Cloud Computing and automation.
+          </p>
+
+          <p>
+            I enjoy understanding how applications are developed,
+            deployed and managed in modern cloud environments.
+          </p>
+
+          <div class="about-highlight">
+
+            <div class="mini-stat">
+              <strong>AWS</strong>
+              <span>Cloud Foundation</span>
+            </div>
+
+            <div class="mini-stat">
+              <strong>DevOps</strong>
+              <span>Career Goal</span>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="glass-card about-card">
+
+          <h3>MY APPROACH</h3>
+
+          <p>
+            My learning journey focuses on building practical
+            knowledge rather than only understanding theory.
+            I have worked with AWS services, Linux, Git and
+            cloud-based infrastructure concepts.
+          </p>
+
+          <p>
+            I have also completed hands-on projects involving
+            Git-to-server workflows, custom domain configuration,
+            HTTPS certificates, Load Balancers, key management
+            and AWS CloudTrail monitoring.
+          </p>
+
+          <p>
+            My goal is to continue improving my skills in
+            Docker, Jenkins and Terraform and gradually build
+            complete CI/CD and infrastructure automation workflows.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       SKILLS
+  ======================================================== -->
+
+  <section id="skills">
+
+    <div class="container">
+
+      <h2 class="section-title">
+        <span>02.</span> TECHNICAL SKILLS
+      </h2>
+
+      <div class="skills-grid">
+
+        <div class="glass-card skill">
+          <div class="skill-icon">AWS</div>
+          <h4>Amazon Web Services</h4>
+        </div>
+
+        <div class="glass-card skill">
+          <div class="skill-icon">LNX</div>
+          <h4>Linux</h4>
+        </div>
+
+        <div class="glass-card skill">
+          <div class="skill-icon">GIT</div>
+          <h4>Git</h4>
+        </div>
+
+        <div class="glass-card skill">
+          <div class="skill-icon">GH</div>
+          <h4>GitHub</h4>
+        </div>
+
+        <div class="glass-card skill">
+          <div class="skill-icon">☁</div>
+          <h4>Cloud Computing</h4>
+        </div>
+
+        <div class="glass-card skill">
+          <div class="skill-icon">IAM</div>
+          <h4>IAM & Security</h4>
+        </div>
+
+        <div class="glass-card skill">
+          <div class="skill-icon">S3</div>
+          <h4>Amazon S3</h4>
+        </div>
+
+        <div class="glass-card skill">
+          <div class="skill-icon">EC2</div>
+          <h4>Amazon EC2</h4>
+        </div>
+
+        <div class="glass-card skill">
+          <div class="skill-icon">VPC</div>
+          <h4>Amazon VPC</h4>
+        </div>
+
+        <div class="glass-card skill">
+          <div class="skill-icon">LB</div>
+          <h4>Load Balancer</h4>
+        </div>
+
+        <div class="glass-card skill">
+          <div class="skill-icon">ACM</div>
+          <h4>Certificate Manager</h4>
+        </div>
+
+        <div class="glass-card skill">
+          <div class="skill-icon">KMS</div>
+          <h4>Key Management</h4>
+        </div>
+
+        <div class="glass-card skill">
+          <div class="skill-icon">CT</div>
+          <h4>CloudTrail</h4>
+        </div>
+
+        <div class="glass-card skill">
+          <div class="skill-icon">MON</div>
+          <h4>Monitoring</h4>
+        </div>
+
+        <div class="glass-card skill">
+          <div class="skill-icon">&lt;/&gt;</div>
+          <h4>HTML</h4>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       PROJECTS
+  ======================================================== -->
+
+  <section id="projects">
+
+    <div class="container">
+
+      <h2 class="section-title">
+        <span>03.</span> PROJECTS
+      </h2>
+
+      <div class="projects-grid">
+
+
+        <!-- PROJECT 1 -->
+
+        <div class="glass-card project">
+
+          <div class="project-number">
+            01
+          </div>
+
+          <div class="project-icon">
+            &lt;/&gt;
+          </div>
+
+          <h3>
+            Git ↔ Server Deployment
+          </h3>
+
+          <p>
+            Implemented a practical Git-to-server and
+            server-to-Git workflow for managing source code,
+            synchronization and deployment activities.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Git</span>
+            <span class="tag">GitHub</span>
+            <span class="tag">Linux</span>
+            <span class="tag">Server</span>
+            <span class="tag">Deployment</span>
+          </div>
+
+        </div>
+
+
+        <!-- PROJECT 2 -->
+
+        <div class="glass-card project">
+
+          <div class="project-number">
+            02
+          </div>
+
+          <div class="project-icon">
+            HTTPS
+          </div>
+
+          <h3>
+            Domain with HTTPS Load Balancer
+          </h3>
+
+          <p>
+            Configured a custom domain, created an SSL/TLS
+            certificate using AWS Certificate Manager and
+            connected the domain with a Load Balancer for
+            secure HTTPS access.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Route 53</span>
+            <span class="tag">ACM</span>
+            <span class="tag">ELB</span>
+            <span class="tag">HTTPS</span>
+          </div>
+
+        </div>
+
+
+        <!-- PROJECT 3 -->
+
+        <div class="glass-card project">
+
+          <div class="project-number">
+            03
+          </div>
+
+          <div class="project-icon">
+            KEY
+          </div>
+
+          <h3>
+            AWS Key Management
+          </h3>
+
+          <p>
+            Worked with AWS key management and security
+            concepts, focusing on secure access, encryption
+            practices and managing keys within the AWS
+            environment.
+          </p>
+
+          <div class="tags">
+            <span class="tag">AWS KMS</span>
+            <span class="tag">Security</span>
+            <span class="tag">IAM</span>
+            <span class="tag">Encryption</span>
+          </div>
+
+        </div>
+
+
+        <!-- PROJECT 4 -->
+
+        <div class="glass-card project">
+
+          <div class="project-number">
+            04
+          </div>
+
+          <div class="project-icon">
+            CT
+          </div>
+
+          <h3>
+            AWS CloudTrail Monitoring
+          </h3>
+
+          <p>
+            Enabled and explored AWS CloudTrail to monitor
+            API activities, track user actions and understand
+            audit logs for security, monitoring and compliance.
+          </p>
+
+          <div class="tags">
+            <span class="tag">CloudTrail</span>
+            <span class="tag">Logs</span>
+            <span class="tag">Audit</span>
+            <span class="tag">Security</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       CURRENTLY LEARNING
+  ======================================================== -->
+
+  <section id="learning">
+
+    <div class="container">
+
+      <h2 class="section-title">
+        <span>04.</span> CURRENTLY LEARNING
+      </h2>
+
+      <div class="learning-grid">
+
+        <div class="glass-card learning">
+
+          <div class="learning-icon">
+            DOCKER
+          </div>
+
+          <h3>Docker</h3>
+
+          <p>
+            Learning containerization, images, containers
+            and modern application deployment.
+          </p>
+
+        </div>
+
+
+        <div class="glass-card learning">
+
+          <div class="learning-icon">
+            JENKINS
+          </div>
+
+          <h3>Jenkins</h3>
+
+          <p>
+            Learning CI/CD automation and continuous
+            integration workflows.
+          </p>
+
+        </div>
+
+
+        <div class="glass-card learning">
+
+          <div class="learning-icon">
+            TF
+          </div>
+
+          <h3>Terraform</h3>
+
+          <p>
+            Learning Infrastructure as Code and automated
+            cloud infrastructure provisioning.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="learning-line"></div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       DEVOPS JOURNEY
+  ======================================================== -->
+
+  <section id="journey">
+
+    <div class="container">
+
+      <h2 class="section-title">
+        <span>05.</span> MY DEVOPS JOURNEY
+      </h2>
+
+      <div class="glass-card journey">
+
+        <div class="timeline">
+
+          <div class="timeline-item">
+
+            <div class="timeline-dot">
+              ☁
+            </div>
+
+            <h4>Cloud Foundations</h4>
 
             <p>
-                Deployed a web application using AWS services and
-                configured cloud infrastructure for hosting and access.
+              Cloud Basics
             </p>
 
-        </div>
+          </div>
 
 
-        <div class="project">
+          <div class="timeline-item">
 
-            <h3>GitHub Portfolio</h3>
+            <div class="timeline-dot">
+              AWS
+            </div>
+
+            <h4>AWS Learning</h4>
 
             <p>
-                Created and maintained a professional portfolio using
-                HTML, Git and GitHub.
+              AWS Services
             </p>
 
-        </div>
+          </div>
 
 
-        <div class="project">
+          <div class="timeline-item">
 
-            <h3>CI/CD Pipeline</h3>
+            <div class="timeline-dot">
+              &lt;/&gt;
+            </div>
+
+            <h4>Hands-on Projects</h4>
 
             <p>
-                Built a basic CI/CD workflow using GitHub Actions to
-                automate application deployment.
+              Practical Work
             </p>
+
+          </div>
+
+
+          <div class="timeline-item">
+
+            <div class="timeline-dot">
+              ∞
+            </div>
+
+            <h4>DevOps Practices</h4>
+
+            <p>
+              Automation
+            </p>
+
+          </div>
+
+
+          <div class="timeline-item">
+
+            <div class="timeline-dot">
+              🚀
+            </div>
+
+            <h4>Future Engineer</h4>
+
+            <p>
+              Keep Growing
+            </p>
+
+          </div>
 
         </div>
 
-    </section>
+      </div>
+
+    </div>
+
+  </section>
 
 
-    <!-- Contact -->
-    <section id="contact" class="contact">
+  <!-- =======================================================
+       CONTACT
+  ======================================================== -->
 
-        <h2>Contact Me</h2>
+  <section id="contact">
 
-        <p>📧 Email: anianisha114@gmail.com</p>
+    <div class="container">
 
-        <p>🔗 GitHub: Anisha-anigithub.com</p>
+      <h2 class="section-title">
+        <span>06.</span> LET'S CONNECT
+      </h2>
 
-        <p>💼 LinkedIn: linkedin.com/in/anisha-328w</p>
+      <div class="contact-grid">
 
-    </section>
+        <div class="glass-card contact-card">
+
+          <h2>
+            Let's build something
+            <span style="color:#a75cff;">great.</span>
+          </h2>
+
+          <p>
+            I am actively looking for opportunities to start
+            my career in Cloud and DevOps. If you are looking
+            for someone who is passionate about learning,
+            building and growing with technology, let's connect.
+          </p>
+
+          <div class="hero-buttons connect-btn">
+
+            <a
+              href="https://github.com/Anisha-ani"
+              target="_blank"
+              class="btn btn-primary"
+            >
+              GitHub →
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/anisha-328w"
+              target="_blank"
+              class="btn btn-outline"
+            >
+              LinkedIn →
+            </a>
+
+          </div>
+
+        </div>
 
 
-    <!-- Footer -->
-    <footer>
+        <div class="glass-card contact-card">
 
-        <p>© 2026 Anisha | DevOps Portfolio</p>
+          <div class="contact-info">
 
-    </footer>
+            <div class="contact-item">
+
+              <span>
+                NAME
+              </span>
+
+              <strong>
+                Anisha
+              </strong>
+
+            </div>
+
+
+            <div class="contact-item">
+
+              <span>
+                EMAIL
+              </span>
+
+              <strong>
+                anianisha114@gmail.com
+              </strong>
+
+            </div>
+
+
+            <div class="contact-item">
+
+              <span>
+                LINKEDIN
+              </span>
+
+              <strong>
+                anisha-328w
+              </strong>
+
+            </div>
+
+
+            <div class="contact-item">
+
+              <span>
+                GITHUB
+              </span>
+
+              <strong>
+                Anisha-ani
+              </strong>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       FOOTER
+  ======================================================== -->
+
+  <footer>
+
+    <div class="container">
+
+      © 2026
+      <strong>Anisha</strong>
+      |
+      Aspiring DevOps Engineer
+      💜
+
+    </div>
+
+  </footer>
+
 
 </body>
 </html>
