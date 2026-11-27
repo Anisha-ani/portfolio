@@ -20,9 +20,7 @@
   />
 
   <style>
-    /* =========================================================
-       GLOBAL
-    ========================================================= */
+    /* GLOBAL */
 
     :root {
       --black: #030207;
@@ -69,9 +67,7 @@
       margin: auto;
     }
 
-    /* =========================================================
-       BACKGROUND EFFECT
-    ========================================================= */
+    /* BACKGROUND EFFECT */
 
     body::before {
       content: "";
@@ -99,9 +95,7 @@
       pointer-events: none;
     }
 
-    /* =========================================================
-       NAVBAR
-    ========================================================= */
+    /* NAVBAR */
 
     nav {
       position: fixed;
@@ -110,19 +104,14 @@
       transform: translateX(-50%);
       width: min(1360px, 92%);
       z-index: 1000;
-
       display: flex;
       align-items: center;
       justify-content: space-between;
-
       padding: 14px 24px;
-
       background: rgba(5, 3, 10, 0.78);
       backdrop-filter: blur(20px);
-
       border: 1px solid var(--border);
       border-radius: 18px;
-
       box-shadow:
         0 0 25px rgba(103, 30, 255, 0.08),
         inset 0 0 25px rgba(103, 30, 255, 0.025);
@@ -133,7 +122,6 @@
       font-size: 27px;
       font-weight: 800;
       color: #fff;
-
       text-shadow:
         0 0 10px var(--violet),
         0 0 25px var(--violet);
@@ -161,10 +149,8 @@
       padding: 11px 20px;
       border: 1px solid rgba(151, 61, 255, 0.65);
       border-radius: 30px;
-
       background: rgba(91, 22, 181, 0.15);
       box-shadow: 0 0 18px rgba(128, 35, 255, 0.25);
-
       font-size: 13px;
       transition: 0.3s;
     }
@@ -175,9 +161,7 @@
       transform: translateY(-2px);
     }
 
-    /* =========================================================
-       HERO
-    ========================================================= */
+    /* HERO */
 
     .hero {
       min-height: 100vh;
@@ -209,17 +193,14 @@
       line-height: 0.95;
       font-weight: 800;
       letter-spacing: 4px;
-
       background: linear-gradient(
         120deg,
         #ffffff 10%,
         #d9b8ff 45%,
         #8c38ff 80%
       );
-
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-
       filter: drop-shadow(0 0 25px rgba(148, 58, 255, 0.38));
     }
 
@@ -292,17 +273,13 @@
     .social {
       width: 44px;
       height: 44px;
-
       display: grid;
       place-items: center;
-
       border-radius: 10px;
       border: 1px solid var(--border);
       background: rgba(8, 5, 15, 0.75);
-
       font-size: 12px;
       font-weight: 700;
-
       transition: 0.3s;
     }
 
@@ -313,9 +290,7 @@
       transform: translateY(-4px);
     }
 
-    /* =========================================================
-       HERO VISUAL
-    ========================================================= */
+    /* HERO VISUAL */
 
     .hero-visual {
       position: relative;
@@ -330,12 +305,10 @@
       border: 3px solid #9d4dff;
       border-radius: 50% 50% 48% 48%;
       position: relative;
-
       box-shadow:
         0 0 20px #7d2dff,
         0 0 60px rgba(124, 39, 255, 0.55),
         inset 0 0 35px rgba(133, 43, 255, 0.35);
-
       animation: cloudGlow 3s ease-in-out infinite;
     }
 
@@ -380,10 +353,8 @@
       bottom: 40px;
       width: 470px;
       height: 45px;
-
       border: 2px solid #7d2eff;
       border-radius: 50%;
-
       box-shadow:
         0 0 15px #7d2eff,
         0 0 50px rgba(126, 38, 255, 0.5);
@@ -402,21 +373,15 @@
       position: absolute;
       width: 68px;
       height: 68px;
-
       display: grid;
       place-items: center;
-
       border: 1px solid rgba(140, 54, 255, 0.55);
       border-radius: 16px;
-
       background: rgba(12, 7, 23, 0.8);
       backdrop-filter: blur(10px);
-
       font-size: 13px;
       font-weight: 800;
-
       color: #e6d3ff;
-
       box-shadow: 0 0 25px rgba(120, 36, 255, 0.25);
     }
 
@@ -450,9 +415,7 @@
       }
     }
 
-    /* =========================================================
-       SECTION
-    ========================================================= */
+    /* SECTION */
 
     section {
       padding: 80px 0;
@@ -470,9 +433,7 @@
       text-shadow: 0 0 18px var(--violet);
     }
 
-    /* =========================================================
-       CARDS
-    ========================================================= */
+    /* CARDS */
 
     .glass-card {
       background:
@@ -481,29 +442,23 @@
           rgba(20, 11, 35, 0.9),
           rgba(5, 3, 10, 0.9)
         );
-
       border: 1px solid var(--border);
       border-radius: 16px;
-
       box-shadow:
         inset 0 0 25px rgba(116, 36, 255, 0.035),
         0 0 30px rgba(80, 20, 170, 0.06);
-
       transition: 0.35s;
     }
 
     .glass-card:hover {
       transform: translateY(-6px);
       border-color: rgba(169, 89, 255, 0.6);
-
       box-shadow:
         0 0 30px rgba(126, 39, 255, 0.18),
         inset 0 0 30px rgba(126, 39, 255, 0.05);
     }
 
-    /* =========================================================
-       ABOUT
-    ========================================================= */
+    /* ABOUT */
 
     .about-grid {
       display: grid;
@@ -554,9 +509,7 @@
       font-size: 12px;
     }
 
-    /* =========================================================
-       SKILLS
-    ========================================================= */
+    /* SKILLS */
 
     .skills-grid {
       display: grid;
@@ -573,17 +526,13 @@
       width: 52px;
       height: 52px;
       margin: auto auto 12px;
-
       display: grid;
       place-items: center;
-
       border: 1px solid rgba(137, 45, 255, 0.4);
       border-radius: 12px;
-
       color: var(--violet-light);
       font-size: 17px;
       font-weight: 800;
-
       background: rgba(105, 27, 200, 0.08);
       box-shadow: 0 0 15px rgba(127, 37, 255, 0.1);
     }
@@ -594,9 +543,7 @@
       font-weight: 500;
     }
 
-    /* =========================================================
-       PROJECTS
-    ========================================================= */
+    /* PROJECTS */
 
     .projects-grid {
       display: grid;
@@ -621,16 +568,12 @@
       width: 58px;
       height: 58px;
       margin: 18px 0;
-
       display: grid;
       place-items: center;
-
       border: 1px solid rgba(145, 53, 255, 0.5);
       border-radius: 15px;
-
       color: var(--violet-light);
       font-size: 22px;
-
       box-shadow: 0 0 18px rgba(125, 38, 255, 0.16);
     }
 
@@ -658,15 +601,12 @@
       font-size: 10px;
       padding: 6px 9px;
       border-radius: 20px;
-
       border: 1px solid rgba(142, 51, 255, 0.35);
       background: rgba(107, 28, 194, 0.1);
       color: #c18cff;
     }
 
-    /* =========================================================
-       CURRENTLY LEARNING
-    ========================================================= */
+    /* CURRENTLY LEARNING */
 
     .learning-grid {
       display: grid;
@@ -683,17 +623,13 @@
       width: 75px;
       height: 75px;
       margin: auto auto 20px;
-
       display: grid;
       place-items: center;
-
       border: 1px solid rgba(150, 63, 255, 0.5);
       border-radius: 18px;
-
       color: var(--violet-light);
       font-size: 18px;
       font-weight: 800;
-
       box-shadow: 0 0 25px rgba(130, 41, 255, 0.18);
     }
 
@@ -720,9 +656,7 @@
       box-shadow: 0 0 15px var(--violet);
     }
 
-    /* =========================================================
-       JOURNEY
-    ========================================================= */
+    /* JOURNEY */
 
     .journey {
       padding: 35px;
@@ -742,14 +676,12 @@
       right: 10%;
       top: 27px;
       height: 2px;
-
       background: linear-gradient(
         90deg,
         #5520aa,
         #a650ff,
         #5520aa
       );
-
       box-shadow: 0 0 15px rgba(143, 48, 255, 0.5);
     }
 
@@ -763,19 +695,14 @@
       width: 54px;
       height: 54px;
       margin: auto;
-
       display: grid;
       place-items: center;
-
       border-radius: 50%;
-
       border: 1px solid rgba(156, 65, 255, 0.65);
       background: #08040f;
-
       color: var(--violet-light);
       font-size: 12px;
       font-weight: 800;
-
       box-shadow:
         0 0 18px rgba(133, 41, 255, 0.45),
         inset 0 0 15px rgba(128, 35, 255, 0.15);
@@ -793,9 +720,7 @@
       font-size: 10px;
     }
 
-    /* =========================================================
-       CONTACT
-    ========================================================= */
+    /* CONTACT */
 
     .contact-grid {
       display: grid;
@@ -827,10 +752,8 @@
 
     .contact-item {
       padding: 15px;
-
       border: 1px solid rgba(132, 40, 255, 0.2);
       border-radius: 10px;
-
       background: rgba(93, 25, 168, 0.06);
     }
 
@@ -853,16 +776,12 @@
       margin-top: 25px;
     }
 
-    /* =========================================================
-       FOOTER
-    ========================================================= */
+    /* FOOTER */
 
     footer {
       padding: 35px 0;
       text-align: center;
-
       border-top: 1px solid rgba(127, 41, 255, 0.15);
-
       color: #706979;
       font-size: 12px;
     }
@@ -871,9 +790,7 @@
       color: #a967ff;
     }
 
-    /* =========================================================
-       ANIMATION
-    ========================================================= */
+    /* ANIMATION */
 
     .fade-up {
       animation: fadeUp 1s ease both;
@@ -891,12 +808,9 @@
       }
     }
 
-    /* =========================================================
-       RESPONSIVE
-    ========================================================= */
+    /* RESPONSIVE */
 
     @media (max-width: 1100px) {
-
       .nav-links {
         gap: 16px;
       }
@@ -919,7 +833,6 @@
     }
 
     @media (max-width: 800px) {
-
       nav {
         padding: 13px 16px;
       }
@@ -991,7 +904,6 @@
     }
 
     @media (max-width: 550px) {
-
       section {
         padding: 60px 0;
       }
@@ -1039,12 +951,9 @@
 
   <div class="background-glow"></div>
 
-  <!-- =======================================================
-       NAVIGATION
-  ======================================================== -->
+  <!-- NAVIGATION -->
 
   <nav>
-
     <a href="#home" class="logo">A.</a>
 
     <ul class="nav-links">
@@ -1057,26 +966,18 @@
       <li><a href="#contact">CONTACT</a></li>
     </ul>
 
-    <!-- Upload your resume as resume.pdf later -->
     <a href="resume.pdf" class="resume-btn" target="_blank">
       Download Resume ↓
     </a>
-
   </nav>
 
-
-  <!-- =======================================================
-       HERO
-  ======================================================== -->
+  <!-- HERO -->
 
   <section class="hero" id="home">
-
     <div class="container">
-
       <div class="hero-grid">
 
         <div class="fade-up">
-
           <div class="hero-small">
             Hello, I'm
           </div>
@@ -1096,7 +997,6 @@
           </p>
 
           <div class="hero-buttons">
-
             <a href="#contact" class="btn btn-primary">
               Hire Me →
             </a>
@@ -1104,11 +1004,9 @@
             <a href="#projects" class="btn btn-outline">
               &lt;/&gt; View Projects
             </a>
-
           </div>
 
           <div class="socials">
-
             <a
               href="https://github.com/Anisha-ani"
               target="_blank"
@@ -1128,15 +1026,12 @@
             <a href="#contact" class="social">
               @
             </a>
-
           </div>
-
         </div>
 
-
         <!-- Futuristic Cloud -->
-        <div class="hero-visual">
 
+        <div class="hero-visual">
           <div class="orbit"></div>
 
           <div class="tech-bubble bubble-1">
@@ -1162,22 +1057,15 @@
           </div>
 
           <div class="platform"></div>
-
         </div>
 
       </div>
-
     </div>
-
   </section>
 
-
-  <!-- =======================================================
-       ABOUT
-  ======================================================== -->
+  <!-- ABOUT -->
 
   <section id="about">
-
     <div class="container">
 
       <h2 class="section-title">
@@ -1187,7 +1075,6 @@
       <div class="about-grid">
 
         <div class="glass-card about-card">
-
           <h3>WHO I AM</h3>
 
           <p>
@@ -1201,7 +1088,6 @@
           </p>
 
           <div class="about-highlight">
-
             <div class="mini-stat">
               <strong>AWS</strong>
               <span>Cloud Foundation</span>
@@ -1211,14 +1097,10 @@
               <strong>DevOps</strong>
               <span>Career Goal</span>
             </div>
-
           </div>
-
         </div>
 
-
         <div class="glass-card about-card">
-
           <h3>MY APPROACH</h3>
 
           <p>
@@ -1240,22 +1122,15 @@
             Docker, Jenkins and Terraform and gradually build
             complete CI/CD and infrastructure automation workflows.
           </p>
-
         </div>
 
       </div>
-
     </div>
-
   </section>
 
-
-  <!-- =======================================================
-       SKILLS
-  ======================================================== -->
+  <!-- SKILLS -->
 
   <section id="skills">
-
     <div class="container">
 
       <h2 class="section-title">
@@ -1339,19 +1214,30 @@
           <h4>HTML</h4>
         </div>
 
+        <!-- Added skills -->
+
+        <div class="glass-card skill">
+          <div class="skill-icon">ANS</div>
+          <h4>Ansible</h4>
+        </div>
+
+        <div class="glass-card skill">
+          <div class="skill-icon">NG</div>
+          <h4>Nginx</h4>
+        </div>
+
+        <div class="glass-card skill">
+          <div class="skill-icon">AP</div>
+          <h4>Apache</h4>
+        </div>
+
       </div>
-
     </div>
-
   </section>
 
-
-  <!-- =======================================================
-       PROJECTS
-  ======================================================== -->
+  <!-- PROJECTS -->
 
   <section id="projects">
-
     <div class="container">
 
       <h2 class="section-title">
@@ -1360,11 +1246,9 @@
 
       <div class="projects-grid">
 
-
         <!-- PROJECT 1 -->
 
         <div class="glass-card project">
-
           <div class="project-number">
             01
           </div>
@@ -1390,14 +1274,11 @@
             <span class="tag">Server</span>
             <span class="tag">Deployment</span>
           </div>
-
         </div>
-
 
         <!-- PROJECT 2 -->
 
         <div class="glass-card project">
-
           <div class="project-number">
             02
           </div>
@@ -1423,14 +1304,11 @@
             <span class="tag">ELB</span>
             <span class="tag">HTTPS</span>
           </div>
-
         </div>
-
 
         <!-- PROJECT 3 -->
 
         <div class="glass-card project">
-
           <div class="project-number">
             03
           </div>
@@ -1456,14 +1334,11 @@
             <span class="tag">IAM</span>
             <span class="tag">Encryption</span>
           </div>
-
         </div>
-
 
         <!-- PROJECT 4 -->
 
         <div class="glass-card project">
-
           <div class="project-number">
             04
           </div>
@@ -1488,22 +1363,15 @@
             <span class="tag">Audit</span>
             <span class="tag">Security</span>
           </div>
-
         </div>
 
       </div>
-
     </div>
-
   </section>
 
-
-  <!-- =======================================================
-       CURRENTLY LEARNING
-  ======================================================== -->
+  <!-- CURRENTLY LEARNING -->
 
   <section id="learning">
-
     <div class="container">
 
       <h2 class="section-title">
@@ -1513,7 +1381,6 @@
       <div class="learning-grid">
 
         <div class="glass-card learning">
-
           <div class="learning-icon">
             DOCKER
           </div>
@@ -1524,12 +1391,9 @@
             Learning containerization, images, containers
             and modern application deployment.
           </p>
-
         </div>
 
-
         <div class="glass-card learning">
-
           <div class="learning-icon">
             JENKINS
           </div>
@@ -1540,12 +1404,9 @@
             Learning CI/CD automation and continuous
             integration workflows.
           </p>
-
         </div>
 
-
         <div class="glass-card learning">
-
           <div class="learning-icon">
             TF
           </div>
@@ -1556,24 +1417,32 @@
             Learning Infrastructure as Code and automated
             cloud infrastructure provisioning.
           </p>
+        </div>
 
+        <!-- Added Kubernetes -->
+
+        <div class="glass-card learning">
+          <div class="learning-icon">
+            K8S
+          </div>
+
+          <h3>Kubernetes</h3>
+
+          <p>
+            Learning container orchestration, deployment,
+            scaling and management of containerized applications.
+          </p>
         </div>
 
       </div>
 
       <div class="learning-line"></div>
-
     </div>
-
   </section>
 
-
-  <!-- =======================================================
-       DEVOPS JOURNEY
-  ======================================================== -->
+  <!-- DEVOPS JOURNEY -->
 
   <section id="journey">
-
     <div class="container">
 
       <h2 class="section-title">
@@ -1585,7 +1454,6 @@
         <div class="timeline">
 
           <div class="timeline-item">
-
             <div class="timeline-dot">
               ☁
             </div>
@@ -1595,12 +1463,9 @@
             <p>
               Cloud Basics
             </p>
-
           </div>
 
-
           <div class="timeline-item">
-
             <div class="timeline-dot">
               AWS
             </div>
@@ -1610,12 +1475,9 @@
             <p>
               AWS Services
             </p>
-
           </div>
 
-
           <div class="timeline-item">
-
             <div class="timeline-dot">
               &lt;/&gt;
             </div>
@@ -1625,12 +1487,9 @@
             <p>
               Practical Work
             </p>
-
           </div>
 
-
           <div class="timeline-item">
-
             <div class="timeline-dot">
               ∞
             </div>
@@ -1640,12 +1499,9 @@
             <p>
               Automation
             </p>
-
           </div>
 
-
           <div class="timeline-item">
-
             <div class="timeline-dot">
               🚀
             </div>
@@ -1655,24 +1511,16 @@
             <p>
               Keep Growing
             </p>
-
           </div>
 
         </div>
-
       </div>
-
     </div>
-
   </section>
 
-
-  <!-- =======================================================
-       CONTACT
-  ======================================================== -->
+  <!-- CONTACT -->
 
   <section id="contact">
-
     <div class="container">
 
       <h2 class="section-title">
@@ -1714,16 +1562,13 @@
             </a>
 
           </div>
-
         </div>
-
 
         <div class="glass-card contact-card">
 
           <div class="contact-info">
 
             <div class="contact-item">
-
               <span>
                 NAME
               </span>
@@ -1731,12 +1576,9 @@
               <strong>
                 Anisha
               </strong>
-
             </div>
 
-
             <div class="contact-item">
-
               <span>
                 EMAIL
               </span>
@@ -1744,12 +1586,9 @@
               <strong>
                 anianisha114@gmail.com
               </strong>
-
             </div>
 
-
             <div class="contact-item">
-
               <span>
                 LINKEDIN
               </span>
@@ -1757,12 +1596,9 @@
               <strong>
                 anisha-328w
               </strong>
-
             </div>
 
-
             <div class="contact-item">
-
               <span>
                 GITHUB
               </span>
@@ -1770,38 +1606,26 @@
               <strong>
                 Anisha-ani
               </strong>
-
             </div>
 
           </div>
-
         </div>
 
       </div>
-
     </div>
-
   </section>
 
-
-  <!-- =======================================================
-       FOOTER
-  ======================================================== -->
+  <!-- FOOTER -->
 
   <footer>
-
     <div class="container">
-
       © 2026
       <strong>Anisha</strong>
       |
       Aspiring DevOps Engineer
       💜
-
     </div>
-
   </footer>
-
 
 </body>
 </html>
